@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Summarize a PDE calibration, multistart agreement, and grid refinement."""
 
 from __future__ import annotations

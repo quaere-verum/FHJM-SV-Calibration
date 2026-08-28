@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Interlace the final spectral Fourier mesh from 0.025 to 0.0125."""
 
 from __future__ import annotations

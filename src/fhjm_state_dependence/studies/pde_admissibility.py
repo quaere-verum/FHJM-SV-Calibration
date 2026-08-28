@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Audit one representative additive PDE reconstruction without clipping."""
 
 from __future__ import annotations

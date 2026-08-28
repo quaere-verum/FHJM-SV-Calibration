@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Narrow coefficient-level loading audit for the five paper regimes."""
 
 from __future__ import annotations

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Validate the log-volatility PDE panel pricer on saved Phase 3 strikes."""
 
 from __future__ import annotations

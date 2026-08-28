@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Build compact validation tables and figures from saved case JSON files."""
 from __future__ import annotations
 

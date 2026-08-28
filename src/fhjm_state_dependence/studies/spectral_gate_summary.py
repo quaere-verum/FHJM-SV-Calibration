@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Combine the independent Phase-6 convergence and Monte Carlo checks."""
 
 from __future__ import annotations

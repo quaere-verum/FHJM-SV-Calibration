@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Calibrate the validated log-volatility PDE first-variation pricer."""
 
 from __future__ import annotations

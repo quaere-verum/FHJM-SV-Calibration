@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Build the quote-level error decomposition and mechanical credible-region table."""
 
 from __future__ import annotations

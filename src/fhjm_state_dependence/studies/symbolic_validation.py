@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Symbolically verify the exact and log-conjugated first-order reductions.
 
 The script is independent of the numerical implementation.  It checks:

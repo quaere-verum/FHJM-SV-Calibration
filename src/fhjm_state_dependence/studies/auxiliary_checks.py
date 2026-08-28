@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Run auxiliary validation checks used in NUMERICAL_VALIDATION.md."""
 from __future__ import annotations
 

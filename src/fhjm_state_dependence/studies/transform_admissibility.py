@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Run Gate-1 transform-domain and price-admissibility checks."""
 from __future__ import annotations
 

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Summarize the state-stress PDE refinement gate from full quote arrays."""
 
 from __future__ import annotations

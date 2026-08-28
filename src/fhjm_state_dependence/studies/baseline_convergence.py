@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Separate frozen Monte Carlo time bias from the frozen E1 approximation.
 
 The Monte Carlo levels share Brownian paths: fine-grid increments are summed to

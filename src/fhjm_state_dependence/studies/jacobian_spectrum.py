@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compute full weighted calibration spectra and parameter combinations."""
 
 from __future__ import annotations

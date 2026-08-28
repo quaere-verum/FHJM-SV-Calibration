@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Independent nonlinear-MC quote generation and corrected-Fourier calibration."""
 
 from __future__ import annotations

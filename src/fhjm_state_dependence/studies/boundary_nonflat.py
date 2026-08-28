@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Run and summarize the configured validity-boundary and curve studies."""
 
 from __future__ import annotations

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Replace a Phase 3 deterministic frozen control without rerunning Monte Carlo."""
 
 from __future__ import annotations

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Summarize frozen-versus-corrected calibration singular spectra."""
 
 from __future__ import annotations

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Nested time-step convergence for every Monte Carlo decomposition component."""
 
 from __future__ import annotations

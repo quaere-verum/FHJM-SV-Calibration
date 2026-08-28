@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Invert spectral prices on the undamped characteristic-function contour."""
 
 from __future__ import annotations

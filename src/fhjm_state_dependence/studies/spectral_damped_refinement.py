@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Refine a validated damped spectral Fourier mesh from 0.05 to 0.025."""
 
 from __future__ import annotations

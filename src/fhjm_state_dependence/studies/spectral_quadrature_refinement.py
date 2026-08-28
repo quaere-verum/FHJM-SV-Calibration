@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Refine the spectral Fourier inversion mesh on fixed converged PDE settings."""
 
 from __future__ import annotations

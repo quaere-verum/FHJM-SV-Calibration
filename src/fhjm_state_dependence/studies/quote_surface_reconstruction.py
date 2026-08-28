@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Reconstruct and store quote surfaces in an existing Phase 3 result JSON."""
 
 from __future__ import annotations

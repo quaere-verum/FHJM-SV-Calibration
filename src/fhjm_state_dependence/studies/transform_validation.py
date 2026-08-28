@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Run layered numerical validation of the first-order loading transform."""
 from __future__ import annotations
 

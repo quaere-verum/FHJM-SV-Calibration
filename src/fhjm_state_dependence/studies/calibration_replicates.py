@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Run resumable QMC and market-like calibration replicate families."""
 
 from __future__ import annotations

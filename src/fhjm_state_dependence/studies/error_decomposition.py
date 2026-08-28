@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Common-random-number error decomposition and gamma-one remainder audit."""
 
 from __future__ import annotations

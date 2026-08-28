@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Resolve the small-gamma call-price remainder on a useful scaling range."""
 
 from __future__ import annotations

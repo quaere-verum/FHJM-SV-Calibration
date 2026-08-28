@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Compare spectral characteristic nodes with bounded pathwise estimators."""
 
 from __future__ import annotations

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Price-level degree, domain, time, and contour gate for the spectral oracle."""
 
 from __future__ import annotations

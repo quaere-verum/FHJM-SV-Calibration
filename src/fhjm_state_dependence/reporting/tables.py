@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Derive numerical summaries and render deterministic LaTeX table fragments."""
 
 from __future__ import annotations

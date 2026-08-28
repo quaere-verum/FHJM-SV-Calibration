@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Summarize an accepted Phase 4/5 decomposition and its time correction."""
 
 from __future__ import annotations

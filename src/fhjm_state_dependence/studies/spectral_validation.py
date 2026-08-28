@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Degree, domain, and time refinement for the log-volatility spectral oracle."""
 
 from __future__ import annotations

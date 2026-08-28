@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Re-evaluate a saved PDE calibration on an independent refinement grid."""
 
 from __future__ import annotations

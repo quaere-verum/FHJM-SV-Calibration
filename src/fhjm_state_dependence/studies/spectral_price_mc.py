@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Validate spectral prices against time-refined pathwise Monte Carlo."""
 
 from __future__ import annotations

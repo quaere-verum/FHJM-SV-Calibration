@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Collect completed calibration-replicate audits without raw replicate payloads."""
 
 from __future__ import annotations

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Collect the resolved Phase 5 gamma-scaling experiments."""
 
 from __future__ import annotations
