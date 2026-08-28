@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "approved_by_user": true,
+  "date": "2026-08-27",
+  "purpose": "research-paper-scale evidence needed to resolve the remaining mathematical and numerical questions before discussion",
+  "boundary_study": {
+    "retained_full_nodes": [0.0, 0.2, 0.4, 0.6],
+    "reused_endpoint": {
+      "u": 1.0,
+      "source": "decomposition/credible_region_claims.csv",
+      "reason": "u=1 is exactly the state-dependence-stress endpoint produced earlier in the workflow"
+    },
+    "additional_coarse_nodes_removed": [0.8],
+    "calibration_nodes": [0.0, 0.2, 0.4],
+    "calibrations_removed": [0.6, 0.8, 1.0],
+    "local_refinement": {
+      "completed_nodes": [0.5, 0.55],
+      "accepted_bracket": [0.55, 0.6],
+      "method": "stop when adjacent point estimates straddle the fixed threshold but numerical uncertainty overlaps it",
+      "uncertainty_rule": "report the 0.05-bp crossing as under-resolved in [0.55, 0.60]; further bisection would add unsupported precision",
+      "calibration_required": false
+    }
+  },
+  "nonflat_curve_study": {
+    "required_regimes": ["paper_moderate"],
+    "removed_regimes": ["negative_skew", "multi_bucket"],
+    "reason": "one prespecified non-flat moderate case tests the distinct flat-curve concern without repeating the ordinary-regime catalogue"
+  },
+  "runtime_study": {
+    "required": false,
+    "reason": "runtime and published-reference parity are not needed to decide the mathematical or numerical claims; incidental research-run costs remain recorded"
+  },
+  "deferred_until_after_scientific_discussion": [
+    "further boundary localization",
+    "additional non-flat regimes",
+    "external-reference-repository parity and integration",
+    "runtime benchmarking",
+    "exhaustive release-check engineering",
+    "deterministic public archives and final checksums",
+    "full-page final-public-PDF visual QA",
+    "public submission"
+  ]
+}

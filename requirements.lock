@@ -1,0 +1,10 @@
+numpy==2.3.5
+scipy==1.18.1
+pandas==3.0.5
+matplotlib==3.11.1
+sympy==1.14.0
+hypothesis==6.165.10
+pytest==9.1.1
+ruff==0.16.4
+-e .
+

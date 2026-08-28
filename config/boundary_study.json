@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "study": "negative-skew-to-state-dependence-stress interpolation",
+  "frozen_before_observing_results": true,
+  "interpolation": {
+    "formula": "theta(u) = (1-u) theta_negative_skew + u theta_state_dependence_stress",
+    "parameterization": "linear interpolation of every regime-defining natural parameter",
+    "parameters": [
+      "rate_mean_reversion",
+      "kappa1",
+      "kappa2",
+      "theta",
+      "initial_volatility",
+      "alpha",
+      "beta",
+      "epsilon"
+    ],
+    "negative_skew": {
+      "rate_mean_reversion": 0.06,
+      "kappa1": 0.25,
+      "kappa2": 0.4,
+      "theta": 1.0,
+      "initial_volatility": 1.0,
+      "alpha": [0.012],
+      "beta": [-0.2],
+      "epsilon": [0.3],
+      "knot_times": []
+    },
+    "state_dependence_stress": {
+      "rate_mean_reversion": 0.025,
+      "kappa1": 0.1,
+      "kappa2": 0.25,
+      "theta": 1.0,
+      "initial_volatility": 1.0,
+      "alpha": [0.018],
+      "beta": [-0.3],
+      "epsilon": [0.35],
+      "knot_times": []
+    },
+    "coarse_u": [0.0, 0.2, 0.4, 0.6, 0.8, 1.0],
+    "local_refinement": {
+      "trigger": "the maximum quote-level active analytical residual crosses 0.05 bp between adjacent tested u values",
+      "method": "deterministic bisection",
+      "maximum_iterations": 8,
+      "u_tolerance": 0.003125,
+      "reporting_rule": "report the final passing/failing bracket; do not infer a multidimensional boundary"
+    }
+  },
+  "curve": {
+    "kind": "flat_continuously_compounded_zero_rate",
+    "rate": 0.025
+  },
+  "quote_panel": {
+    "swaps": ["1Yx5Y", "3Yx7Y", "5Yx10Y"],
+    "training_moneyness_standard_deviations": [-1.25, -0.625, 0.0, 0.625, 1.25],
+    "heldout_moneyness_standard_deviations": [-1.0, -0.3125, 0.3125, 1.0]
+  },
+  "decomposition": {
+    "paths_per_scramble": 32768,
+    "scrambles": 8,
+    "steps_per_year": 128,
+    "strike_steps_per_year": 16,
+    "seed": 20260827,
+    "common_random_numbers": true,
+    "deterministic_refinement": {
+      "monte_carlo_paths_per_scramble": 8192,
+      "monte_carlo_scrambles": 4,
+      "steps_per_year": [16, 32, 64, 128]
+    }
+  },
+  "analytical_routes": {
+    "E1": {
+      "baseline_polynomial_degree": 6,
+      "baseline_time_steps_per_year": 64,
+      "refined_polynomial_degree": 8,
+      "refined_time_steps_per_year": 128,
+      "deterministic_gate_bp": 0.02
+    },
+    "PDE_spectral": {
+      "log_sigma_minimum": -4.5,
+      "log_sigma_maximum": 2.3,
+      "spatial_points": 401,
+      "time_steps_per_year": 128,
+      "refined_spatial_points": 601,
+      "refined_time_steps_per_year": 192,
+      "correction_mode": "xy",
+      "fourier_transformed_step": 0.025,
+      "fourier_negative_nodes": 140,
+      "fourier_positive_nodes": 88,
+      "deterministic_gate_bp": 0.01
+    },
+    "route_rule": "use E1 when its degree/time gate passes; otherwise use the PDE/spectral fallback after its refinement gate passes"
+  },
+  "calibration": {
+    "nodes": "all coarse_u nodes; local bisection nodes need decomposition only",
+    "oracle_estimator": "exact frozen PDE plus common-path nonlinear-minus-frozen QMC plus Richardson time correction",
+    "coarse_steps_per_year": 16,
+    "richardson_steps_per_year": 64,
+    "fine_steps_per_year": 128,
+    "base_paths_per_scramble": 32768,
+    "base_scrambles": 8,
+    "time_correction_paths_per_scramble": 8192,
+    "time_correction_scrambles": 8,
+    "multistarts": 2,
+    "maximum_function_evaluations": 26,
+    "bounds_starts_and_tolerances": "identical to the one-bucket nonlinear-oracle calibration"
+  },
+  "fixed_acceptance_thresholds": {
+    "loading_taylor_remainder_to_loading_effect_rms_ratio": 0.1,
+    "frozen_drift_remainder_to_loading_effect_rms_ratio": 0.05,
+    "full_scale_first_order_remainder_to_loading_effect_rms_ratio": 0.1,
+    "active_analytical_residual_to_loading_effect_rms_ratio": 0.05,
+    "maximum_quote_level_active_analytical_residual_bp": 0.05,
+    "quadratic_to_linear_loading_remainder_rms_ratio": 0.1
+  },
+  "admissibility_thresholds": {
+    "source": "the transform density and call-price tests",
+    "normalization_error": 1e-11,
+    "conjugacy_error": 2e-09,
+    "martingale_first_moment_error": 2e-08,
+    "density_mass_error": 2e-05,
+    "negative_density_mass": 2e-06,
+    "call_minimum": -2e-08,
+    "maximum_call_increase": 2e-08,
+    "minimum_call_convexity": -0.0002,
+    "deep_limit_error": 2e-07
+  }
+}

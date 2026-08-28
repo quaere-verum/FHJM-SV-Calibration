@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "study": "prespecified mild upward-sloping synthetic curve robustness",
+  "frozen_before_observing_calibration_results": true,
+  "curve": {
+    "kind": "piecewise_linear_continuously_compounded_zero_rate",
+    "maturity_years": [0.0, 1.0, 2.0, 5.0, 10.0, 20.0, 30.0],
+    "zero_rate": [0.018, 0.02, 0.0215, 0.024, 0.027, 0.029, 0.03],
+    "interpolation": "linear in continuously compounded zero rate versus maturity",
+    "extrapolation": "constant zero rate beyond the endpoint nodes",
+    "discount_factor_formula": "P(0,T)=exp(-T z(T))",
+    "instantaneous_forward_formula_between_nodes": "f(0,T)=z(T)+T dz(T)/dT",
+    "selection_rationale": "a deterministic, economically moderate upward slope selected before observing any corrected-versus-frozen non-flat result"
+  },
+  "required_precalibration_diagnostics": [
+    "discount factors",
+    "continuously compounded zero rates",
+    "instantaneous forward rates",
+    "strictly positive discount factors",
+    "moderate and finite forwards"
+  ],
+  "regimes": ["paper_moderate", "negative_skew", "multi_bucket"],
+  "public_regime_names": {
+    "paper_moderate": "moderate",
+    "negative_skew": "negative skew",
+    "multi_bucket": "two buckets"
+  },
+  "quote_panel": {
+    "swaps": ["1Yx5Y", "3Yx7Y", "5Yx10Y"],
+    "training_moneyness_standard_deviations": [-1.25, -0.625, 0.0, 0.625, 1.25],
+    "heldout_moneyness_standard_deviations": [-1.0, -0.3125, 0.3125, 1.0]
+  },
+  "calibration": {
+    "oracle_estimator": "exact frozen PDE plus common-path nonlinear-minus-frozen QMC plus Richardson time correction",
+    "coarse_steps_per_year": 16,
+    "richardson_steps_per_year": 64,
+    "fine_steps_per_year": 128,
+    "base_paths_per_scramble": 32768,
+    "base_scrambles": 8,
+    "time_correction_paths_per_scramble": 8192,
+    "time_correction_scrambles": 8,
+    "multistarts": 2,
+    "maximum_function_evaluations_one_bucket": 26,
+    "maximum_function_evaluations_two_bucket": 34,
+    "seed": 20260927,
+    "bounds_starts_optimizer_tolerances_and_uncertainty_gates": "identical to the flat-curve nonlinear-oracle calibration"
+  },
+  "decomposition": {
+    "paths_per_scramble": 32768,
+    "scrambles": 8,
+    "steps_per_year": 128,
+    "strike_steps_per_year": 16,
+    "seed": 20261027,
+    "PDE_spectral": {
+      "log_sigma_minimum": -4.5,
+      "log_sigma_maximum": 2.3,
+      "spatial_points": 401,
+      "time_steps_per_year": 128,
+      "correction_mode": "xy",
+      "fourier_transformed_step": 0.025,
+      "fourier_negative_nodes": 140,
+      "fourier_positive_nodes": 88
+    }
+  },
+  "fixed_acceptance_thresholds_source": "config/decomposition_gate.json",
+  "fixed_acceptance_thresholds": {
+    "loading_taylor_remainder_to_loading_effect_rms_ratio": 0.1,
+    "frozen_drift_remainder_to_loading_effect_rms_ratio": 0.05,
+    "full_scale_first_order_remainder_to_loading_effect_rms_ratio": 0.1,
+    "active_analytical_residual_to_loading_effect_rms_ratio": 0.05,
+    "maximum_quote_level_active_analytical_residual_bp": 0.05,
+    "quadratic_to_linear_loading_remainder_rms_ratio": 0.1
+  },
+  "admissibility_thresholds": {
+    "source": "the transform density and call-price tests",
+    "normalization_error": 1e-11,
+    "conjugacy_error": 2e-09,
+    "martingale_first_moment_error": 2e-08,
+    "density_mass_error": 2e-05,
+    "negative_density_mass": 2e-06,
+    "call_minimum": -2e-08,
+    "maximum_call_increase": 2e-08,
+    "minimum_call_convexity": -0.0002,
+    "deep_limit_error": 2e-07
+  },
+  "interpretation_limit": "one prespecified synthetic non-flat curve does not establish market generality"
+}

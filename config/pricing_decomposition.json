@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "description": "Pricing objects used in the numerical error decomposition.",
+  "objects": {
+    "A": {
+      "loading": "frozen",
+      "drift": "frozen",
+      "solver": "Monte Carlo",
+      "description": "constant-loading frozen-drift price"
+    },
+    "B": {
+      "loading": "state-linear",
+      "drift": "frozen",
+      "solver": "Monte Carlo",
+      "description": "linear-loading frozen-drift price"
+    },
+    "C": {
+      "loading": "exact nonlinear",
+      "drift": "frozen",
+      "solver": "Monte Carlo",
+      "description": "exact-loading frozen-drift price"
+    },
+    "D": {
+      "loading": "exact nonlinear",
+      "drift": "nonlinear",
+      "solver": "Monte Carlo",
+      "description": "exact-loading exact-drift benchmark price"
+    },
+    "E": {
+      "loading": "frozen",
+      "drift": "frozen",
+      "solver": "E1 Fourier",
+      "description": "zeroth-order Fourier price"
+    },
+    "F": {
+      "loading": "first-order corrected",
+      "drift": "frozen",
+      "solver": "E1 Fourier",
+      "description": "first-order corrected Fourier price"
+    },
+    "G0": {
+      "loading": "frozen",
+      "drift": "frozen",
+      "solver": "log-vol PDE/spectral",
+      "description": "zeroth-order PDE price"
+    },
+    "G": {
+      "loading": "first-order corrected",
+      "drift": "frozen",
+      "solver": "log-vol PDE/spectral",
+      "description": "first-order corrected PDE price"
+    }
+  },
+  "differences": {
+    "linear_loading_effect": "B-A",
+    "nonlinear_remainder": "C-B",
+    "drift_freezing_error": "D-C",
+    "fourier_first_variation": "F-E",
+    "fourier_residual": "(F-E)-(B-A)",
+    "pde_first_variation": "G-G0",
+    "pde_residual": "(G-G0)-(B-A)"
+  },
+  "quadratic_diagnostic": {
+    "symbol": "P_quad",
+    "description": "standalone quadratic-loading Monte Carlo diagnostic; not an A--G label",
+    "legacy_accepted_column": "Q"
+  }
+}

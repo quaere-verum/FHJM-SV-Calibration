@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "thresholds": {
+    "nonlinear_loading_rms_ratio": 0.10,
+    "annuity_drift_rms_ratio": 0.05,
+    "gamma_one_rms_ratio": 0.10,
+    "active_residual_rms_ratio": 0.05,
+    "active_residual_maximum_bp": 0.05,
+    "quadratic_to_linear_remainder_rms_ratio": 0.10
+  },
+  "scenarios": [
+    {"scenario": "paper_moderate", "active_route": "E1"},
+    {"scenario": "negative_skew", "active_route": "E1"},
+    {"scenario": "multi_bucket", "active_route": "E1"},
+    {"scenario": "state_dependence_stress", "active_route": "PDE"},
+    {"scenario": "broad_logvol_stress", "active_route": "PDE"}
+  ]
+}
